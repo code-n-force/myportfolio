@@ -46,7 +46,7 @@ window.CONTENT = {
       'Here are a few technologies I’ve been working with recently:',
     ],
     skills: ['JavaScript (ES6+)', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Python'],
-    photo: 'images/me.svg', // TODO: replace with your photo, e.g. images/me.jpg (square works best)
+    photo: 'images/me.jpg',
   },
 
   jobs: {

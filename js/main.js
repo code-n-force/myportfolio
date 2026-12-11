@@ -363,10 +363,7 @@
     return (
       '<footer class="site-footer">' +
       '<div class="footer-social"><ul>' + socialItems() + '</ul></div>' +
-      '<div class="footer-credit" tabindex="-1"><a href="https://github.com/bchiang7/v4">' +
-      '<div>Built by ' + esc(C.name) + '</div>' +
-      '<div>Design by Brittany Chiang</div>' +
-      '</a></div></footer>'
+      '</footer>'
     );
   }
 
