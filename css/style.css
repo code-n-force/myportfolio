@@ -1291,6 +1291,7 @@ ul.skills-list li:before {
 
 .featured-project .project-content {
   position: relative;
+  z-index: 2; /* keep title and description above the overlapping image */
   grid-column: 1 / 7;
   grid-row: 1 / -1;
 }

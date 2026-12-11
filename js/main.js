@@ -55,6 +55,14 @@
       'CodePen',
       '<polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><line x1="12" y1="22" x2="12" y2="15.5"></line><polyline points="22 8.5 12 15.5 2 8.5"></polyline><polyline points="2 15.5 12 8.5 22 15.5"></polyline><line x1="12" y1="2" x2="12" y2="8.5"></line>'
     ),
+    DevTo: feather(
+      'DEV Community',
+      '<rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><text x="12" y="14.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">DEV</text>'
+    ),
+    StackOverflow: feather(
+      'Stack Overflow',
+      '<polyline points="4 14 4 21 19 21 19 14"></polyline><line x1="7.5" y1="17.5" x2="15.5" y2="17.5"></line><line x1="7.8" y1="13.8" x2="15.6" y2="15.4"></line><line x1="8.7" y1="9.9" x2="16" y2="13.2"></line><line x1="10.8" y1="6.3" x2="17" y2="11.2"></line><line x1="14" y1="3" x2="18.6" y2="9.4"></line>'
+    ),
     External: feather(
       'External Link',
       '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>'
@@ -330,6 +338,9 @@
     return (
       '<section class="projects">' +
       '<h2 data-sr>' + esc(p.title) + '</h2>' +
+      (p.moreLink
+        ? '<a class="inline-link archive-link" href="' + esc(p.moreLink.url) + '" target="_blank" rel="noreferrer" data-sr>' + esc(p.moreLink.text) + '</a>'
+        : '') +
       '<ul class="projects-grid">' + cards + '</ul>' +
       (p.items.length > GRID_LIMIT ? '<button class="more-button btn">Show More</button>' : '') +
       '</section>'

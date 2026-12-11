@@ -6,16 +6,14 @@
 
 window.CONTENT = {
   name: 'Danny Liu',
-  email: 'hello@example.com', // TODO: your email
+  email: 'dannyliu.xo@gmail.com',
   resume: 'resume.pdf', // TODO: drop your resume.pdf next to index.html
 
-  // name must be one of: GitHub, Linkedin, Twitter, Instagram, Codepen
+  // name must be one of: GitHub, DevTo, StackOverflow, Linkedin, Twitter, Instagram, Codepen
   socialMedia: [
-    { name: 'GitHub', url: 'https://github.com/' },
-    { name: 'Instagram', url: 'https://www.instagram.com/' },
-    { name: 'Twitter', url: 'https://twitter.com/' },
-    { name: 'Linkedin', url: 'https://www.linkedin.com/' },
-    { name: 'Codepen', url: 'https://codepen.io/' },
+    { name: 'GitHub', url: 'https://github.com/code-n-force' },
+    { name: 'DevTo', url: 'https://dev.to/danny_liu_8417df8a1d9c9b5' },
+    { name: 'StackOverflow', url: 'https://stackoverflow.com/users/33372836/danny-liu' },
   ],
 
   navLinks: [
@@ -110,7 +108,7 @@ window.CONTENT = {
         tech: ['EHR', 'FHIR / HL7', 'AWS', 'Healthcare'],
         github: '',
         external: 'https://www.greenwayhealth.com/',
-        image: 'images/project.svg', // TODO: replace with a screenshot (about 700px wide)
+        image: 'images/greenway.jpg',
       },
       {
         title: 'Callacy — AI Voice Receptionist',
@@ -119,7 +117,7 @@ window.CONTENT = {
         tech: ['Voice AI', 'LLMs', 'Speech-to-Text', 'Telephony'],
         github: '',
         external: 'https://callacy.com/',
-        image: 'images/project.svg',
+        image: 'images/callacy.jpg',
       },
       {
         title: 'PixaSocial — AI Marketing SaaS',
@@ -128,69 +126,38 @@ window.CONTENT = {
         tech: ['Generative AI', 'SaaS', 'Google Ads API', 'Meta Ads API'],
         github: '',
         external: 'https://app.pixasocial.com/',
-        image: 'images/project.svg',
+        image: 'images/pixasocial.jpg',
       },
     ],
   },
 
   projects: {
     title: 'Other Noteworthy Projects',
+    moreLink: { text: 'view more on GitHub', url: 'https://github.com/code-n-force' },
     // The first 6 are shown; the rest appear after clicking "Show More".
     items: [
       {
-        title: 'Project Alpha',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['React', 'Express', 'MongoDB'],
-        github: 'https://github.com/',
-        external: 'https://example.com/',
-      },
-      {
-        title: 'Project Beta',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['Vue', 'Firebase'],
-        github: 'https://github.com/',
+        title: 'Worst Case Scenario',
+        description:
+          'A real-time multiplayer party game for 2–8 players. Create a room, share the code, and play together across devices, with anonymous sign-in so nobody needs an account. Includes an offline demo mode against clearly labelled bots.',
+        tech: ['Next.js', 'TypeScript', 'Supabase', 'Zustand', 'Framer Motion'],
+        github: 'https://github.com/code-n-force/Worst-Case-Scenario-Game',
         external: '',
       },
       {
-        title: 'Project Gamma',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['Python', 'Pandas'],
-        github: 'https://github.com/',
-        external: '',
+        title: 'Court Report',
+        description:
+          'An editorial tennis magazine site with stories, a photo gallery, club events and a weekly newsletter. Articles are managed in a headless CMS, and newsletter signups and issues are sent through Resend.',
+        tech: ['Next.js', 'TypeScript', 'Sanity', 'Resend', 'React Email'],
+        github: 'https://github.com/code-n-force/tennis-media-website',
+        external: 'https://tennis-media-website.vercel.app',
       },
       {
-        title: 'Project Delta',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['Node.js', 'GraphQL'],
-        github: '',
-        external: 'https://example.com/',
-      },
-      {
-        title: 'Project Epsilon',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['HTML', 'SCSS', 'JavaScript'],
-        github: 'https://github.com/',
-        external: 'https://example.com/',
-      },
-      {
-        title: 'Project Zeta',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['Go', 'Docker'],
-        github: 'https://github.com/',
-        external: '',
-      },
-      {
-        title: 'Project Eta',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['Swift', 'iOS'],
-        github: 'https://github.com/',
-        external: '',
-      },
-      {
-        title: 'Project Theta',
-        description: 'One or two sentences about what this project is and why you built it.',
-        tech: ['Rust', 'WebAssembly'],
-        github: 'https://github.com/',
+        title: 'Excel Cost Analysis Dashboard',
+        description:
+          'Upload an Excel workbook of cost transactions and get an interactive dashboard: actual vs. expected cost, variance by part, program and cost component, and trends over time, with filters by year, quarter, month, part and sales order. Results can be exported back to Excel.',
+        tech: ['React', 'TypeScript', 'Vite', 'Recharts', 'SheetJS'],
+        github: 'https://github.com/code-n-force/Excel-Cost-Analysis-Dahsboard',
         external: '',
       },
     ],
