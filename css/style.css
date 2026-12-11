@@ -2037,3 +2037,126 @@ footer.site-footer {
   font-size: var(--fz-xs);
   font-weight: 400;
 }
+
+/* ---------- Blog list (rows with tag filter) ---------- */
+
+.blog-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.blog-inner .blog-header {
+  margin-bottom: 50px;
+}
+.blog-header .blog-subtitle {
+  max-width: 600px;
+  margin: 15px auto 0;
+  color: var(--light-slate);
+  font-size: var(--fz-lg);
+  line-height: 1.5;
+}
+
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.tag-pill {
+  padding: 7px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--slate);
+  font-family: var(--font-mono);
+  font-size: var(--fz-xxs);
+  line-height: 1;
+  transition: var(--transition);
+}
+.tag-pill:hover,
+.tag-pill:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+}
+.tag-pill.active {
+  border-color: var(--green);
+  background-color: var(--green-tint);
+  color: var(--green);
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--lightest-navy);
+}
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  grid-gap: 60px;
+  position: relative;
+  padding: 35px 0;
+  border-bottom: 1px solid var(--lightest-navy);
+}
+.post-row[hidden] {
+  display: none;
+}
+.post-row-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.post-row-title a {
+  position: static;
+}
+/* whole row is clickable */
+.post-row-title a:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.post-row-desc {
+  color: var(--slate);
+  font-size: var(--fz-md);
+  line-height: 1.6;
+}
+.post-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  color: var(--slate);
+  font-family: var(--font-mono);
+  font-size: var(--fz-xxs);
+  line-height: 1.4;
+}
+.post-row-read:empty {
+  display: none;
+}
+.post-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--green);
+}
+@media (max-width: 768px) {
+  .post-row {
+    grid-template-columns: 100%;
+    grid-gap: 15px;
+    padding: 28px 0;
+  }
+  .post-row-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 15px;
+    padding-top: 0;
+  }
+}

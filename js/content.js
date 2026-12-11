@@ -102,31 +102,32 @@ window.CONTENT = {
   featured: {
     title: 'Some Things I’ve Built',
     items: [
+      // TODO: check the descriptions and tech lists, and add what YOU built on each project.
       {
-        title: 'Featured Project One',
+        title: 'Greenway Health — EHR Platform',
         description:
-          'A short description of your best project. Explain what it does, who it is for, and what makes it interesting. Keep it to two or three sentences.',
-        tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-        github: 'https://github.com/',
-        external: 'https://example.com/',
+          'Cloud-based electronic health record and practice management platform used by 31,000+ providers across 2,300+ outpatient organizations. It brings charting, scheduling, billing and revenue cycle, patient engagement and telehealth into one system, with HL7, FHIR and C-CDA interoperability and HITRUST-certified security.',
+        tech: ['EHR', 'FHIR / HL7', 'AWS', 'Healthcare'],
+        github: '',
+        external: 'https://www.greenwayhealth.com/',
         image: 'images/project.svg', // TODO: replace with a screenshot (about 700px wide)
       },
       {
-        title: 'Featured Project Two',
+        title: 'Callacy — AI Voice Receptionist',
         description:
-          'Another project you are proud of. Mention the problem it solves and any notable results — users, downloads, stars, or performance gains.',
-        tech: ['Next.js', 'Tailwind CSS', 'Vercel'],
-        github: 'https://github.com/',
-        external: 'https://example.com/',
+          'An AI receptionist that answers business calls 24/7 with a natural, human-like voice. It books appointments, sends quotes, dispatches staff, transfers calls between departments, records and transcribes every call, runs outbound campaigns, and lets a human take over mid-call.',
+        tech: ['Voice AI', 'LLMs', 'Speech-to-Text', 'Telephony'],
+        github: '',
+        external: 'https://callacy.com/',
         image: 'images/project.svg',
       },
       {
-        title: 'Featured Project Three',
+        title: 'PixaSocial — AI Marketing SaaS',
         description:
-          'A third highlight. This could be an open-source tool, a client site, or a side project that taught you something new.',
-        tech: ['Python', 'FastAPI', 'Docker'],
-        github: 'https://github.com/',
-        external: 'https://example.com/',
+          'An all-in-one AI marketing platform for creators, marketers and agencies. It models audience psychology to preview reactions before posting, generates images, ads and voiceovers, turns long videos into captioned short-form clips, runs Google and Meta ad campaigns from chat, and publishes to 14+ social networks.',
+        tech: ['Generative AI', 'SaaS', 'Google Ads API', 'Meta Ads API'],
+        github: '',
+        external: 'https://app.pixasocial.com/',
         image: 'images/project.svg',
       },
     ],

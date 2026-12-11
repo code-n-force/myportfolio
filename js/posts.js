@@ -8,17 +8,31 @@
 
 window.POSTS = [
   {
-    slug: 'hello-world', // must match the file name: posts/hello-world.md
-    title: 'Hello, World',
-    description: 'A first post to show how writing on this blog works.',
-    date: '2026-12-07', // YYYY-MM-DD
-    tags: ['Meta', 'Writing'],
+    slug: 'working-with-ai-assistants', // must match the file name: posts/<slug>.md
+    title: 'Working Effectively with AI Coding Assistants',
+    description: 'How I use AI tools day to day without letting them write code I don’t understand.',
+    date: '2026-12-10', // YYYY-MM-DD
+    tags: ['AI', 'Engineering'],
   },
   {
-    slug: 'markdown-cheatsheet',
-    title: 'Markdown Cheatsheet',
-    description: 'Every kind of formatting a post can use, in one place.',
-    date: '2026-12-01',
-    tags: ['Markdown', 'Reference'],
+    slug: 'shipping-small',
+    title: 'Ship Small, Ship Often',
+    description: 'Why small pull requests beat big ones, and how to merge work that isn’t finished yet.',
+    date: '2026-11-24',
+    tags: ['Engineering', 'Process'],
+  },
+  {
+    slug: 'accessibility-quick-wins',
+    title: 'Six Accessibility Quick Wins',
+    description: 'Small habits that fix most of the accessibility problems I find on the web.',
+    date: '2026-11-05',
+    tags: ['Web', 'Accessibility'],
+  },
+  {
+    slug: 'writing-good-commit-messages',
+    title: 'Writing Commit Messages Future You Will Thank You For',
+    description: 'A simple format for commit messages that explain why, not just what.',
+    date: '2026-10-18',
+    tags: ['Git', 'Engineering'],
   },
 ];

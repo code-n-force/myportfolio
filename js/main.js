@@ -388,30 +388,105 @@
       .join('');
   }
 
+  function shortDate(iso) {
+    var parts = String(iso).split('-');
+    if (parts.length !== 3) return esc(iso);
+    return +parts[1] + '/' + +parts[2] + '/' + parts[0];
+  }
+
+  // Tags for the filter row: C.blog.filterTags if set, otherwise the most used ones
+  function filterTags() {
+    var b = C.blog || {};
+    if (b.filterTags && b.filterTags.length) return b.filterTags;
+    var counts = {};
+    POSTS.forEach(function (post) {
+      (post.tags || []).forEach(function (t) {
+        counts[t] = (counts[t] || 0) + 1;
+      });
+    });
+    return Object.keys(counts)
+      .sort(function (a, b2) {
+        return counts[b2] - counts[a] || a.localeCompare(b2);
+      })
+      .slice(0, 6);
+  }
+
   function blogTemplate() {
     var b = C.blog || {};
-    var cards = POSTS.map(function (post) {
+    var rows = POSTS.map(function (post) {
       return (
-        '<li class="post-card"><div class="post-inner"><header>' +
-        '<div class="post-icon">' + ICONS.Bookmark + '</div>' +
-        '<h5 class="post-title"><a href="' + postUrl(post) + '">' + esc(post.title) + '</a></h5>' +
-        '<p class="post-desc">' + esc(post.description) + '</p>' +
-        '</header><footer>' +
-        '<span class="post-date">' + formatDate(post.date) + '</span>' +
-        '<ul class="post-tags">' + tagList(post.tags) + '</ul>' +
-        '</footer></div></li>'
+        '<li class="post-row" data-tags="' + esc((post.tags || []).join('|')) + '">' +
+        '<div class="post-row-main">' +
+        '<h2 class="post-row-title"><a href="' + postUrl(post) + '">' + esc(post.title) + '</a></h2>' +
+        '<p class="post-row-desc">' + esc(post.description) + '</p>' +
+        '</div>' +
+        '<div class="post-row-meta">' +
+        '<time datetime="' + esc(post.date) + '">' + shortDate(post.date) + '</time>' +
+        '<span class="post-row-read" data-slug="' + esc(post.slug) + '">' +
+        (post.readTime ? esc(post.readTime) + ' min read' : '') + '</span>' +
+        '<ul class="post-row-tags">' + tagList(post.tags) + '</ul>' +
+        '</div></li>'
       );
     }).join('');
 
+    var pills = ['All']
+      .concat(filterTags())
+      .map(function (t, i) {
+        return (
+          '<button type="button" class="tag-pill' + (i === 0 ? ' active' : '') + '" data-tag="' +
+          (i === 0 ? '' : esc(t)) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + '</button>'
+        );
+      })
+      .join('');
+
     return (
-      '<div class="page-inner">' +
+      '<div class="blog-inner">' +
       '<header class="blog-header"><h1 class="big-heading">' + esc(b.title || 'Blog') + '</h1>' +
-      '<p class="subtitle">' + esc(b.subtitle || '') + '</p></header>' +
-      (cards
-        ? '<ul class="posts-grid">' + cards + '</ul>'
+      '<p class="blog-subtitle">' + esc(b.subtitle || '') + '</p></header>' +
+      (rows
+        ? '<div class="tag-filter" role="group" aria-label="Filter posts by tag">' + pills + '</div>' +
+          '<ul class="post-list">' + rows + '</ul>' +
+          '<p class="blog-empty" hidden>No posts with that tag yet.</p>'
         : '<p class="blog-empty">No posts yet &mdash; check back soon.</p>') +
       '</div>'
     );
+  }
+
+  function initBlog() {
+    var rows = $$('.post-row');
+    var pills = $$('.tag-pill');
+    var empty = $('.blog-empty');
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var tag = pill.getAttribute('data-tag');
+        var shown = 0;
+        pills.forEach(function (p) {
+          p.classList.toggle('active', p === pill);
+          p.setAttribute('aria-pressed', String(p === pill));
+        });
+        rows.forEach(function (row) {
+          var match = !tag || row.getAttribute('data-tags').split('|').indexOf(tag) !== -1;
+          row.hidden = !match;
+          if (match) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+      });
+    });
+
+    // Fill in "N min read" from each post's word count (unless set in posts.js)
+    $$('.post-row-read').forEach(function (el) {
+      if (el.textContent) return;
+      fetch('posts/' + encodeURIComponent(el.getAttribute('data-slug')) + '.md')
+        .then(function (res) {
+          return res.ok ? res.text() : '';
+        })
+        .then(function (text) {
+          var words = text.split(/\s+/).filter(Boolean).length;
+          if (words) el.textContent = Math.max(1, Math.round(words / 200)) + ' min read';
+        })
+        .catch(function () {});
+    });
   }
 
   function postTemplate() {
@@ -725,6 +800,7 @@
     initScrollReveal();
     scrollToHash();
     if (PAGE === 'post') loadPost();
+    if (PAGE === 'blog') initBlog();
 
     // Only the home page gets the staggered intro (as in the original)
     if (reducedMotion || !IS_HOME) {
